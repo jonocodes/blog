@@ -23,13 +23,13 @@
 
 ---
 
-🛋️ [Save content for reading later](https://github.com/jonocodes/savr-android) (2024)
-🏁 [Data matcher for python testing](https://pypi.org/project/mystique) (2023)
-🚐 [Carpool coordination app](https://github.com/jonocodes/sfcarpool) (2023)
-👨🏽‍💻 [Tab Text for VScode](https://github.com/jonocodes/vscode-tabtext) (2021)
-📄 [Making docs interactive](https://github.com/jonocodes/pwder) (2018)
-📊 [Feature branch monitoring](https://github.com/jonocodes/branchr) (2016)
-🎨 [Gedit Color scheme editor](https://github.com/jonocodes/GeditSchemer) (2010)
+* [Virtual controller for your desktop](https://jonocodes.github.io/deckd/) (2026)
+* [Single user Remote Storage worker](https://github.com/jonocodes/RSilo) (2026)
+* [Watch it later custom feed](https://stashcast.net/) (2025)
+* [Save content for reading later](https://github.com/jonocodes/savr-android) (2024)
+* [Making docs interactive](https://github.com/jonocodes/pwder) (2018)
+* [Gedit Color scheme editor](https://github.com/jonocodes/GeditSchemer) (2010)
+* and [so much more](https://jonocodes.github.io/activity/)
 
 </tr>
 <!-- <tr><td style="padding: 20px;"></td><td></td></tr> -->
