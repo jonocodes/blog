@@ -17,7 +17,7 @@ A. In my experience there has historically been a lot of animosity towards QA pe
 
 B. In the last few years, open source projects have been trying to figure out how to deal with being flooded with issues and pull requests due to people employing AI.
 
-So here's my confession: I'm one of those people. I use AI to file issues and send pull requests to projects I don't maintain, often in codebases I knowe little about. I think, done right, that's a good thing.
+So here's my confession: I'm one of those people. I use AI to file issues and send pull requests to projects I don't maintain, often in codebases I know little about. I think, done right, that's a good thing.
 
 This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointless noise, or even malicious. But a lot are not. My intent with this write up is to show the perspective of an eager coder who wants to help and sees this as a new opportunity for the community as a whole. Done right, an AI-assisted bug report should land the way good QA does - from someone on your side.
 
@@ -27,7 +27,7 @@ I've always been a testing-obsessed coder. A well tested system gives me confide
 
 I have not been on a team with any QA in over a decade. That role has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.
 
-There are those on the other side who think greenfield apps can use less testing. The thought being that LLMs are so smart that the newer ones make fewer mistakes and take care of themselves. Testing becomes brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.
+Some think greenfield apps can get by with less testing. The thought being that the newer LLMs make so few mistakes that the code takes care of itself, and tests just become brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.
 
 Some argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with [PHP (RCE and PHP2Shell)](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching), [Node.js](https://success.trendmicro.com/en-US/solution/KA-0024830), [Java](https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching), [Linux](https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs), and [Certificate Authorities](https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/). Heck. The whole [internet is on fire](https://x.com/eastdakota/status/2128333858798186982?s=20). Who knows what's next?
 
@@ -38,6 +38,8 @@ Some argue that testing is more important than ever, as we build faster, more co
 I think we all could use a little more testing.
 
 Remember those eager tests LLMs were pumping out a couple years ago that were great for coverage, but nothing else? They often came down to 'a-b = a-b'. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now it's super effective.
+
+This carries over to contributing, too. The best thing you can hand a maintainer is a failing test that reproduces the bug. It proves the problem is real, shows exactly what your fix does, and is the clearest signal that your PR isn't slop. If the setup is not there, I sometimes [spin up a new repo](https://github.com/jonocodes/flox-conda-test) just to make a case in the ticket.
 
 # Joining the discussion
 
