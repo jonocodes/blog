@@ -1,81 +1,83 @@
 ---
 tags:
-  * tech
+  - tech
   - ai
-  * open source
-  * community
+  - open source
+  - community
 title: "Confessions of a Good Samaritan Coder"
 ---
 
-Many years back I was working on a small backend team and we got a new hire that came from a career of solo web work. He was quite a rails good coder and I liked his work, but testing was sort of a new concept for him. After all, he was pumping out small sites for clients. Why would they need testing? They wanted a web page quickly stood up. Fair.
+Many years back I was working on a small backend team and we got a new hire who came from a career of solo web work. He was quite a good Rails coder and I liked his work, but testing was sort of a new concept for him. After all, he was pumping out small sites for clients. Why would they need testing? They wanted a web page quickly stood up. Fair.
 
-On some of his early work on the team, our QA guy found a few issues on Mr. Freelances new feature. And boy, did that not go over well. It was taken very personal. I tried to explain to him that QA's job is catching the bugs before they get to the users. They're on our side - not against us.
+On some of his early work on the team, our QA guy found a few issues on Mr. Freelance's new feature. And boy, did that not go over well. It was taken very personally. I tried to explain to him that QA's job is catching the bugs before they get to the users. They're on our side - not against us.
 
 I call this post a "confession" because:
-A. In my experience there has historically been a lot of animosity towards QA personelle.
-B. In the last few years, open source projects have been trying to figure out how to deal with being overloaded with issues and ticket due to people employing AI.
 
-This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointness noise, or indeed malicious. But a lot are not. My intent with this write up is to show the perspecive of an eager coder who wants to help and sees this as a new opportunity for us at the community as a whole.
+A. In my experience there has historically been a lot of animosity towards QA personnel.
+
+B. In the last few years, open source projects have been trying to figure out how to deal with being overloaded with issues and tickets due to people employing AI.
+
+This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointless noise, or even malicious. But a lot are not. My intent with this write up is to show the perspective of an eager coder who wants to help and sees this as a new opportunity for us as a community as a whole.
 
 # On QA and testing
 
-I've always been a testing obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, [write libraries](https://github.com/jonocodes/mystique), and take a stab at writing a book on the topic. And man, have I written a lot of mock data generation systems over the years.
+I've always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, [write libraries](https://github.com/jonocodes/mystique), and take a stab at writing a book on the topic. And man, have I written a lot of mock data generation systems over the years.
 
-I have not been on a team with any QA in over a decade. That roll has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.
+I have not been on a team with any QA in over a decade. That role has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.
 
 There are those on the other side who think greenfield apps can use less testing. The thought being that LLMs are so smart that the newer ones make fewer mistakes and take care of themselves. Testing becomes brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.
 
-Some argue that testing is more important than even, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with [PHP (RCE and PHP2Shell)](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching), [Node.js](https://success.trendmicro.com/en-US/solution/KA-0024830), [Java](https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching), [Linux](https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs), and [Certificate Authorities](https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/). Heck. The whole [internet is on fire](https://x.com/eastdakota/status/2128333858798186982?s=20). Who knows whats next?
+Some argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with [PHP (RCE and PHP2Shell)](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching), [Node.js](https://success.trendmicro.com/en-US/solution/KA-0024830), [Java](https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching), [Linux](https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs), and [Certificate Authorities](https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/). Heck. The whole [internet is on fire](https://x.com/eastdakota/status/2128333858798186982?s=20). Who knows what's next?
 
 <center>
-<img src="assets/cloudflare-rsa.png" alt="Cloudflare encyption freak out">
+<img src="assets/cloudflare-rsa.png" alt="Cloudflare encryption freak out">
 </center>
 
 I think we all could use a little more testing.
 
-Remember those eager tests LLM were pumping out a couple years ago that were great for coverage, but nothing else. They often came down to 'a-b = a-b'. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now its super affective.
+Remember those eager tests LLMs were pumping out a couple years ago that were great for coverage, but nothing else? They often came down to 'a-b = a-b'. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now it's super effective.
 
 # Joining the discussion
 
-I've been using Linux since the 90s, and always wanted to give back. Even then I was a hobby coder, but certainly not a kernel developer. I open sourced some of my small web projects here and there but was reluctant to stick my fingers in others' work. Then Firefox came along. Another poster child of open source success which I was certainly in love with - but I didnt want to mess anything up in that code of worms.
+I've been using Linux since the 90s, and always wanted to give back. Even then I was a hobby coder, but certainly not a kernel developer. I open sourced some of my small web projects here and there but was reluctant to stick my fingers in others' work. Then Firefox came along. Another poster child of open source success which I was certainly in love with - but I didn't want to mess anything up in that code of worms.
 
 There were still plenty of other projects out there if you could find them. I slowly joined mailing lists and got access to repos with permission. There, we could discuss new ideas, documentation, and give feedback.
 
-When github came along, this berrier to entry dropped dramatically. Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.
+When GitHub came along, this barrier to entry dropped dramatically. Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.
 
-Oh, the unsung heroes. Packaging these one off dorm room projects into the freebsd packages repository. Things like [this one for using your CRT monitor to transmit audio over AM signal](https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza).
+Oh, the unsung heroes. Packaging these one-off dorm room projects into the FreeBSD packages repository. Things like [this one for using your CRT monitor to transmit audio over AM signal](https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza).
 
-Was anyone using these apps though? I wanted to try them all. Now with Github, I could easily file bugs, and join existing discussions on almost anything. This is where my good sumaritan methodology began. Typically when people would try an app and it didn't work they would just move on to another and never tell the developer anything.
+Was anyone using these apps though? I wanted to try them all. Now with GitHub, I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn't work they would just move on to another and never tell the developer anything.
 
-If I downloaded a new audio player for example, and pressing a button crashed it, I would immediately file a bug report before uninstalling. Free QA FTW! Wouldnt you want to know if every one is skipping on your app due to simple, preventable errors? Yes. Yes, I would.
+If I downloaded a new audio player for example, and pressing a button crashed it, I would immediately file a bug report before uninstalling. Free QA FTW! Wouldn't you want to know if everyone is skipping on your app due to simple, preventable errors? Yes. Yes, I would.
 
-I have done this for so long that I regularly get messages on tickets years later - of which I have no recollection filing. To me, these are like little presents in my inbox. One that I filed long ago was about a [Gnome issue in NixOS](https://github.com/NixOS/nixpkgs/issues/12757). There was a trickle of discussion here and there, but recently after 10+ years it was finally resolved.
+I have done this for so long that I regularly get messages on tickets years later - that I have no recollection of filing. To me, these are like little presents in my inbox. One that I filed long ago was about a [GNOME issue in NixOS](https://github.com/NixOS/nixpkgs/issues/12757). There was a trickle of discussion here and there, but recently after 10+ years it was finally resolved.
 
 # Giving back with code
 
-Now we get to today where I can do so much more than filing an issue. With LLM support now, bug reports can be super detailed and actionable. They can point to release that introduced the bug or even the line of code that caused it. If appropriate, I can submit a PR as well. Today' LLMs are great at forking, spinning up test repos, finding contibution guidelines, cross testing, following up on discussions, etc.
+Now we get to today where I can do so much more than filing an issue. With LLM support now, bug reports can be super detailed and actionable. They can point to the release that introduced the bug or even the line of code that caused it. If appropriate, I can submit a PR as well. Today's LLMs are great at forking, spinning up test repos, finding contribution guidelines, cross testing, following up on discussions, etc.
 
-Last week, at work, a docker container broke do to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix. For the people!
+Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix. For the people!
 
 Meanwhile, I forked the session and had it see if this is a bug in pg8000, and if it is, to file a bug report upstream. 3 minutes later, we know the exact issue and how to fix it. Also, easy. I filed an issue along with [a PR](https://codeberg.org/tlocke/pg8000/pulls/179).
 
-pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Now I see it is one of those solo developers supporting millions of downloads situations. No one is obligated to accept my PRs. This is just free, drive by, clean up. So far, everyone has been grateful for the support. I the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) since I was loosing track.
+pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Now I see it is one of those situations where a solo developer supports millions of downloads. No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) since I was losing track.
 
 ![contributions dashboard](assets/lot-going-on.png)
 
-# Agent ambassidors
+# Agent ambassadors
 
 In a different area, I have recently been quite active in the [Remote Storage community](https://remotestorage.io/). I'm very late to the game, and it seems like the community all but came and went 10 years ago. Regardless, I'm getting in there and have spun up [a bunch](https://github.com/jonocodes/rclone-remotestorage) of [my own ideas](https://github.com/apache/opendal/discussions/8443), [multiple](https://github.com/jonocodes/nextcloud-remotestorage) [services](https://github.com/jonocodes/RSilo), and [apps](https://savr.link/) [that use it](https://github.com/jonocodes/LinkHop).
 
-In the process, it has also lead me to [fix](https://github.com/remotestorage/armadietto/pull/183) and [improve the existing libraries](https://github.com/remotestorage/remotestorage.js/pull/1389). Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed [updates to the protocol itself](https://github.com/remotestorage/spec/pull/203).
+In the process, it has also led me to [fix](https://github.com/remotestorage/armadietto/pull/183) and [improve the existing libraries](https://github.com/remotestorage/remotestorage.js/pull/1389). Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed [updates to the protocol itself](https://github.com/remotestorage/spec/pull/203).
 
-This fits with the story of how most people get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I'm thinking back 10 years to my time working on [OpenFaaS](https://www.openfaas.com/) and even farther back to when I was working on [gedit](https://gitlab.gnome.org/World/gedit/gedit). There were great stewards of open source who assumed the role of bringing in and educating new contributiors. An often thankless but necessarry job in free software communities.
+This fits with the story of how most people get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I'm thinking back 10 years to my time working on [OpenFaaS](https://www.openfaas.com/) and even farther back to when I was working on [gedit](https://gitlab.gnome.org/World/gedit/gedit). There were great stewards of open source who assumed the role of bringing in and educating new contributors. An often thankless but necessary job in free software communities.
 
 # What you can do
 
-I think this new world of contribution is interesting. With the access to intelligence we have, we dont need deep understand of every arbitrary tech stack your favorite project happens to use. You are not limited to only helping with docs and translation.
+I think this new world of contribution is interesting. With the access to intelligence we have, we don't need a deep understanding of every arbitrary tech stack your favorite project happens to use. You are not limited to only helping with docs and translation.
 
-Of course there are many other ways to contribute to these projects besides waiting to experience bugs. Someone eager enough, could prompt their agent like so:
+Of course there are many other ways to contribute to these projects besides waiting to experience bugs. Someone eager enough could prompt their agent like so:
 
 "Look at the list of apps I use regularly on my system. Do a survey of which ones are open source, widely used (stars or downloads), but have little activity in their public repository. Make a list of those projects and find some tickets that seem like they are small and self contained which we can complete and submit."
 
@@ -83,22 +85,22 @@ or
 
 "I love \<project\>. What are some ways I can put you to work helping there? Are there open tickets, testing gaps, architecture review, clean up, packaging, common themes in the forums, etc?"
 
-I recently got a [CVE filed on not-well-known project](https://github.com/jonocodes/savr/security/advisories/GHSA-cwwx-38cm-37px) of mine. For which I am grateful. But how on earth did he even find my project? There are probably white hats scanning across github for specific security volunerabilities. The open source world is your oyster. Thanks for making the internet a safer place.
+I recently got a [CVE filed on a not-well-known project](https://github.com/jonocodes/savr/security/advisories/GHSA-cwwx-38cm-37px) of mine. For which I am grateful. But how on earth did he even find my project? There are probably white hats scanning across github for specific security vulnerabilities. The open source world is your oyster. Thanks for making the internet a safer place.
 
 Before submitting a pull request, I recommend asking or making a skill that checks:
-* Are we following the contiubuting guidelines? Always check that first. It may even say how many lines each PR should be.
+* Are we following the contributing guidelines? Always check that first. It may even say how many lines each PR should be.
 * Are AI submissions not allowed?
 * Are we overstepping? For example, are you submitting a PR that needs decision making first?
 * Do we need a ticket before a PR? Some projects require it, or require some discussion first.
-* How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidance or wording leads to more acceptance. Or maybe they even favor terse contributions.
+* How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidence or wording leads to more acceptance. Or maybe they even favor terse contributions.
 * Should we do an additional pass on code review?
-* Does the PR need to be setup with itemized commits? Sometimes they want the commits squished before the submit for example.
+* Does the PR need to be set up with itemized commits? Sometimes they want the commits squashed before submitting for example.
 
-When only filing an issue out of the blue, follow up if you can, but its not always necessarry. For example, after I filed that Gnome issue years ago, someone may submit a fix and ask for my feedback months later. If I'm not using Gnome any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but thats not for everyone.
+When only filing an issue out of the blue, follow up if you can, but it's not always necessary. For example, after I filed that GNOME issue years ago, someone may submit a fix and ask for my feedback months later. If I'm not using GNOME any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but that's not for everyone.
 
-However, when making a PR, please see it through to merge. You are assuming a higher level or responsability - where your code will live on. So if there is feedback, spin up that branch again and regard the fixes that are needed. That's good will, and will boost your credibility with the community.
+However, when making a PR, please see it through to merge. You are assuming a higher level of responsibility - where your code will live on. So if there is feedback, spin up that branch again and address the fixes that are needed. That's good will, and will boost your credibility with the community.
 
-On an internet increasingly filling with slop, misinformation, and stupid videos, lets use AI for good, [while we still can](https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/).
+On an internet increasingly filling with slop, misinformation, and stupid videos, let's use AI for good, [while we still can](https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/).
 
 Viva open source!
 
