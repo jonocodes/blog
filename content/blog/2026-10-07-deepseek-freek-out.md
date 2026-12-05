@@ -1,6 +1,7 @@
 ---
 tags:
   - tech
+  * ai
 title: Why Isn't The Industry Freaking Out About DeepSeek 4.1 Flash?
 ---
 
