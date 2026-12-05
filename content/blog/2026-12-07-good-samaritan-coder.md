@@ -47,11 +47,11 @@ I've been using Linux since the 90s, and always wanted to give back. Even then I
 
 There were still plenty of other projects out there if you could find them. I slowly joined mailing lists and got access to repos with permission. There, we could discuss new ideas, documentation, and give feedback.
 
-When GitHub came along, this barrier to entry dropped dramatically. Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.
+Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.
 
 Oh, the unsung heroes. Packaging these one-off dorm room projects into the FreeBSD packages repository. Things like [this one for using your CRT monitor to transmit audio over AM signal](https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza).
 
-Was anyone using these apps though? I wanted to try them all. Now with GitHub, I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn't work they would just move on to another and never tell the developer anything.
+Was anyone using these apps though? I wanted to try them all. When GitHub came along, the barrier to entry dropped dramatically. Now I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn't work they would just move on to another and never tell the developer anything.
 
 If I downloaded a new audio player for example, and pressing a button crashed it, I would immediately file a bug report before uninstalling. Free QA FTW! Wouldn't you want to know if everyone is skipping on your app due to simple, preventable errors? Yes. Yes, I would.
 
@@ -61,9 +61,9 @@ I have done this for so long that I regularly get messages on tickets years late
 
 Now we get to today where I can do so much more than filing an issue. With LLM support now, bug reports can be super detailed and actionable. They can point to the release that introduced the bug or even the line of code that caused it. If appropriate, I can submit a PR as well. Today's LLMs are great at forking, spinning up test repos, finding contribution guidelines, cross testing, following up on discussions, etc.
 
-Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix. For the people!
+Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix.
 
-Meanwhile, I forked the session and had it see if this is a bug in pg8000, and if it is, to file a bug report upstream. 3 minutes later, we know the exact issue and how to fix it. Also, easy. I filed an issue along with [a PR](https://codeberg.org/tlocke/pg8000/pulls/179).
+Meanwhile, I forked the session and had it see if this is a bug in pg8000, and if it is, to file a bug report upstream. 3 minutes later, we know the exact issue and how to fix it. Also, easy. I filed an issue along with [a PR](https://codeberg.org/tlocke/pg8000/pulls/179). For the people!
 
 pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Now I see it is one of those situations where a solo developer supports millions of downloads. No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) since I was losing track.
 
@@ -76,6 +76,8 @@ In a different area, I have recently been quite active in the [Remote Storage co
 In the process, it has also led me to [fix](https://github.com/remotestorage/armadietto/pull/183) and [improve the existing libraries](https://github.com/remotestorage/remotestorage.js/pull/1389). Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed [updates to the protocol itself](https://github.com/remotestorage/spec/pull/203).
 
 This fits with the story of how most people get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I'm thinking back 10 years to my time working on [OpenFaaS](https://www.openfaas.com/) and even farther back to when I was working on [gedit](https://gitlab.gnome.org/World/gedit/gedit). There were great stewards of open source who assumed the role of bringing in and educating new contributors. An often thankless but necessary job in free software communities.
+
+This time, my ambassador was an agent. It read the specs, walked me through unfamiliar codebases, and pointed out where I could be useful. That used to take a patient human with spare time. Now anyone can have one on call.
 
 # What you can do
 
