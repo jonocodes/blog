@@ -15,9 +15,11 @@ I call this post a "confession" because:
 
 A. In my experience there has historically been a lot of animosity towards QA personnel.
 
-B. In the last few years, open source projects have been trying to figure out how to deal with being overloaded with issues and tickets due to people employing AI.
+B. In the last few years, open source projects have been trying to figure out how to deal with being flooded with issues and pull requests due to people employing AI.
 
-This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointless noise, or even malicious. But a lot are not. My intent with this write up is to show the perspective of an eager coder who wants to help and sees this as a new opportunity for us as a community as a whole.
+So here's my confession: I'm one of those people. I use AI to file issues and send pull requests to projects I don't maintain, often in codebases I knowe little about. I think, done right, that's a good thing.
+
+This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointless noise, or even malicious. But a lot are not. My intent with this write up is to show the perspective of an eager coder who wants to help and sees this as a new opportunity for the community as a whole. Done right, an AI-assisted bug report should land the way good QA does - from someone on your side.
 
 # On QA and testing
 
