@@ -1,7 +1,7 @@
 ---
 tags:
   - tech
-  * ai
+  - ai
 title: The Programmer's Job in an AI World
 ---
 

@@ -3,7 +3,7 @@ tags:
   # - post
   - talks
   - community
-  * open source
+  - open source
 title: "Talk: Free and Open Source Software"
 ---
 When I was living in [New Haven](http://www.pechakuchanewhaven.org/) there was a thriving [Pecha Kutcha](https://www.pechakucha.com/) group, so I gave a couple talks.
