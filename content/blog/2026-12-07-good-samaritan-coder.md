@@ -91,11 +91,11 @@ or
 
 "I love \<project\>. What are some ways I can put you to work helping there? Are there open tickets, testing gaps, architecture review, clean up, packaging, common themes in the forums, etc?"
 
-I recently got a [CVE filed on a not-well-known project](https://github.com/jonocodes/savr/security/advisories/GHSA-cwwx-38cm-37px) of mine. For which I am grateful. But how on earth did he even find my project? There are probably white hats scanning across github for specific security vulnerabilities. The open source world is your oyster. Thanks for making the internet a safer place.
+The open source world is your oyster.
 
 Before submitting a pull request, I recommend asking or making a skill that checks:
 * Are we following the contributing guidelines? Always check that first. It may even say how many lines each PR should be.
-* Are AI submissions not allowed?
+* Are AI submissions allowed at all? If so, say that you used AI. It builds trust, and many projects now ask for it.
 * Are we overstepping? For example, are you submitting a PR that needs decision making first?
 * Do we need a ticket before a PR? Some projects require it, or require some discussion first.
 * How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidence or wording leads to more acceptance. Or maybe they even favor terse contributions.
@@ -105,6 +105,8 @@ Before submitting a pull request, I recommend asking or making a skill that chec
 When only filing an issue out of the blue, follow up if you can, but it's not always necessary. For example, after I filed that GNOME issue years ago, someone may submit a fix and ask for my feedback months later. If I'm not using GNOME any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but that's not for everyone.
 
 However, when making a PR, please see it through to merge. You are assuming a higher level of responsibility - where your code will live on. So if there is feedback, spin up that branch again and address the fixes that are needed. That's good will, and will boost your credibility with the community.
+
+I've been on the receiving end of this too. Recently someone filed a [high severity security advisory](https://github.com/jonocodes/savr/security/advisories/GHSA-cwwx-38cm-37px) on a not-well-known app of mine. For which I am grateful. But how on earth did he even find my project? There are probably white hats scanning across GitHub for specific security vulnerabilities. Thanks for making the internet a safer place.
 
 On an internet increasingly filling with slop, misinformation, and stupid videos, let's use AI for good, [while we still can](https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/).
 
