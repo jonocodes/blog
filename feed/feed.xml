@@ -5,11 +5,79 @@
   <subtitle>thoughts, talks, projects and unpopular opinions</subtitle>
   <link href="https://www.dgt.is/feed/feed.xml" rel="self" />
   <link href="https://www.dgt.is/" />
-  <updated>2026-11-26T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <id>https://www.dgt.is/</id>
   <author>
     <name>Jono Finger</name>
   </author>
+  <entry>
+    <title>Confessions of a Good Samaritan Coder</title>
+    <link href="https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/" />
+    <updated>2026-12-07T00:00:00Z</updated>
+    <id>https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/</id>
+    <content type="html">&lt;p&gt;Many years back I was working on a small backend team and we got a new hire who came from a career of solo web work. He was quite a good Rails coder and I liked his work, but testing was sort of a new concept for him. After all, he was pumping out small sites for clients. Why would they need testing? They wanted a web page quickly stood up. Fair.&lt;/p&gt;
+&lt;p&gt;On some of his early work on the team, our QA guy found a few issues on Mr. Freelance&#39;s new feature. And boy, did that not go over well. It was taken very personally. I tried to explain to him that QA&#39;s job is catching the bugs before they get to the users. They&#39;re on our side - not against us.&lt;/p&gt;
+&lt;p&gt;I call this post a &amp;quot;confession&amp;quot; because:&lt;/p&gt;
+&lt;p&gt;A. In my experience there has historically been a lot of animosity towards QA personnel.&lt;/p&gt;
+&lt;p&gt;B. In the last few years, open source projects have been trying to figure out how to deal with being flooded with issues and pull requests due to people employing AI.&lt;/p&gt;
+&lt;p&gt;So here&#39;s my confession: I&#39;m one of those people. I use AI to file issues and send pull requests to projects I don&#39;t maintain, often in codebases I know little about. I think, done right, that&#39;s a good thing.&lt;/p&gt;
+&lt;p&gt;This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointless noise, or even malicious. But a lot are not. My intent with this write up is to show the perspective of an eager coder who wants to help and sees this as a new opportunity for the community as a whole. Done right, an AI-assisted bug report should land the way good QA does - from someone on your side.&lt;/p&gt;
+&lt;h1 id=&quot;on-qa-and-testing&quot;&gt;On QA and testing&lt;/h1&gt;
+&lt;p&gt;I&#39;ve always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It&#39;s a mentality that has helped me drive teams, give talks, &lt;a href=&quot;https://github.com/jonocodes/mystique&quot;&gt;write libraries&lt;/a&gt;, and take a stab at writing a &lt;a href=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/2015-05-01-testing-made-awesome-with-docker&quot;&gt;book on the topic&lt;/a&gt;. And man, have I written a lot of mock data generation systems over the years.&lt;/p&gt;
+&lt;p&gt;I have not been on a team with any QA in over a decade. That role has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.&lt;/p&gt;
+&lt;p&gt;Some think greenfield apps can get by with less testing. The thought being that the newer LLMs make so few mistakes that the code takes care of itself, and tests just become brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.&lt;/p&gt;
+&lt;p&gt;Others argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with &lt;a href=&quot;https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching&quot;&gt;PHP (RCE and PHP2Shell)&lt;/a&gt;, &lt;a href=&quot;https://success.trendmicro.com/en-US/solution/KA-0024830&quot;&gt;Node.js&lt;/a&gt;, &lt;a href=&quot;https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching&quot;&gt;Java&lt;/a&gt;, &lt;a href=&quot;https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs&quot;&gt;Linux&lt;/a&gt;, and &lt;a href=&quot;https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/&quot;&gt;Certificate Authorities&lt;/a&gt;. Heck. The whole &lt;a href=&quot;https://x.com/eastdakota/status/2128333858798186982?s=20&quot;&gt;internet is on fire&lt;/a&gt;. Who knows what&#39;s next?&lt;/p&gt;
+&lt;center&gt;
+&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.avif 1098w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.webp 1098w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.png&quot; alt=&quot;Cloudflare encryption freak out&quot; width=&quot;1098&quot; height=&quot;995&quot;&gt;&lt;/picture&gt;
+&lt;/center&gt;
+&lt;p&gt;I think we all could use a little more testing.&lt;/p&gt;
+&lt;p&gt;Remember those eager tests LLMs were pumping out a couple years ago that were great for coverage, but nothing else? They often came down to &#39;a-b = a-b&#39;. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now it&#39;s super effective.&lt;/p&gt;
+&lt;p&gt;This carries over to contributing, too. The best thing you can hand a maintainer is a failing test that reproduces the bug. It proves the problem is real, shows exactly what your fix does, and is the clearest signal that your PR isn&#39;t slop. If the setup is not there, I sometimes &lt;a href=&quot;https://github.com/jonocodes/flox-conda-test&quot;&gt;spin up a new repo&lt;/a&gt; just to make a case in the ticket.&lt;/p&gt;
+&lt;h1 id=&quot;joining-the-discussion&quot;&gt;Joining the discussion&lt;/h1&gt;
+&lt;p&gt;I&#39;ve been using Linux since the 90s, and always wanted to give back. Back then I was a hobby coder, but certainly not a kernel developer. I open sourced some of my small web projects here and there but was reluctant to stick my fingers in others&#39; work. Then Firefox came along. Another poster child of open source success which I was certainly in love with - but I didn&#39;t want to mess anything up in that code of worms.&lt;/p&gt;
+&lt;p&gt;There were still plenty of other projects out there if you could find where they lived. I slowly joined mailing lists and got access to repos with permission. There, we could discuss new ideas, documentation, and give feedback.&lt;/p&gt;
+&lt;p&gt;Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.&lt;/p&gt;
+&lt;p&gt;Oh, the unsung heroes. Packaging these one-off dorm room projects into the FreeBSD packages repository. I liked stumbling upon things like this one for &lt;a href=&quot;https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza&quot;&gt;using your CRT monitor to transmit audio over AM signal&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Was anyone using these apps though? I wanted to try them all. When GitHub came along, the barrier to entry dropped dramatically. Now I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn&#39;t work they would just move on and never tell the developer anything.&lt;/p&gt;
+&lt;p&gt;If I downloaded a new audio player for example, and pressing a button crashed it, I would immediately file a bug report before uninstalling. Free QA FTW! Wouldn&#39;t you want to know if everyone is skipping on your app due to simple, preventable errors? Yes. Yes, I would.&lt;/p&gt;
+&lt;p&gt;I have done this for so long that I regularly get messages on tickets years later - that I have no recollection of filing. To me, these are like little presents in my inbox. Recently I got an update on one that I filed long ago concerning a &lt;a href=&quot;https://github.com/NixOS/nixpkgs/issues/12757&quot;&gt;GNOME issue in NixOS&lt;/a&gt;. There had been a trickle of discussion here and there, but after 10+ years it was finally resolved.&lt;/p&gt;
+&lt;h1 id=&quot;giving-back-with-code&quot;&gt;Giving back with code&lt;/h1&gt;
+&lt;p&gt;Now we get to today where I can do so much more than filing an issue. With LLM support now, bug reports can be super detailed and actionable. They can point to the release that introduced the bug or even the line of code that caused it. If appropriate, I can submit a PR as well. Today&#39;s LLMs are great at forking, spinning up test repos, finding contribution guidelines, cross testing, following up on discussions, etc.&lt;/p&gt;
+&lt;p&gt;Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix.&lt;/p&gt;
+&lt;p&gt;Meanwhile, I forked the session and had it see if this was a bug in pg8000 itself, and if so, to file a bug report upstream. Three minutes later, it had found the exact issue and how to fix it. Also, easy. I filed an issue along with a &lt;a href=&quot;https://codeberg.org/tlocke/pg8000/pulls/179&quot;&gt;pull request&lt;/a&gt;. For the people!&lt;/p&gt;
+&lt;p&gt;pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Looking into it, I saw it is one of those situations where a solo developer supports millions of downloads.&lt;/p&gt;
+&lt;p&gt;No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I &lt;a href=&quot;https://jonocodes.github.io/activity/&quot;&gt;created a dashboard&lt;/a&gt; for myself since I was losing track.&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.avif 1448w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.webp 1448w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.png&quot; alt=&quot;contributions dashboard&quot; width=&quot;1448&quot; height=&quot;1408&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;h1 id=&quot;agent-ambassadors&quot;&gt;Agent ambassadors&lt;/h1&gt;
+&lt;p&gt;In a different area, I have recently been quite active in the &lt;a href=&quot;https://remotestorage.io/&quot;&gt;remoteStorage community&lt;/a&gt;. I&#39;m very late to the game, and it seems like the community all but came and went 10 years ago. Regardless, I&#39;m getting in there and have spun up &lt;a href=&quot;https://github.com/jonocodes/rclone-remotestorage&quot;&gt;a bunch&lt;/a&gt; of &lt;a href=&quot;https://github.com/apache/opendal/discussions/8443&quot;&gt;my own ideas&lt;/a&gt;, &lt;a href=&quot;https://github.com/jonocodes/nextcloud-remotestorage&quot;&gt;multiple&lt;/a&gt; &lt;a href=&quot;https://github.com/jonocodes/RSilo&quot;&gt;services&lt;/a&gt;, and &lt;a href=&quot;https://savr.link/&quot;&gt;apps&lt;/a&gt; &lt;a href=&quot;https://github.com/jonocodes/LinkHop&quot;&gt;that use it&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In the process, it has also led me to &lt;a href=&quot;https://github.com/remotestorage/armadietto/pull/183&quot;&gt;fix&lt;/a&gt; and &lt;a href=&quot;https://github.com/remotestorage/remotestorage.js/pull/1389&quot;&gt;improve the existing libraries&lt;/a&gt;. Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed &lt;a href=&quot;https://github.com/remotestorage/spec/pull/203&quot;&gt;updates to the protocol itself&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This fits with the story of how most people gradually get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I&#39;m thinking back 10 years to my time working on &lt;a href=&quot;https://www.openfaas.com/&quot;&gt;OpenFaaS&lt;/a&gt; and even farther back to when I was working on &lt;a href=&quot;https://gitlab.gnome.org/World/gedit/gedit&quot;&gt;gedit&lt;/a&gt;. There were great stewards of open source who assumed the role of bringing in and educating new contributors. An often thankless but necessary job in free software communities.&lt;/p&gt;
+&lt;p&gt;This time, my ambassador was an agent. It read the specs, walked me through unfamiliar codebases, and pointed out where I could be useful. That used to take a patient human with spare time. Now anyone can have one on call.&lt;/p&gt;
+&lt;h1 id=&quot;what-you-can-do&quot;&gt;What you can do&lt;/h1&gt;
+&lt;p&gt;With the access to intelligence we have, you don&#39;t need a deep understanding of every arbitrary tech stack your favorite project happens to use. You are not limited to only helping with docs and translation.&lt;/p&gt;
+&lt;p&gt;Of course there are many other ways to contribute to these projects besides waiting to experience bugs. Someone eager enough could prompt their agent like so:&lt;/p&gt;
+&lt;p&gt;&amp;quot;Look at the list of apps I use regularly on my system. Do a survey of which ones are open source, widely used (stars or downloads), but have little activity in their public repository. Make a list of those projects and find some tickets that seem like they are small and self contained which we can complete and submit.&amp;quot;&lt;/p&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;p&gt;&amp;quot;I love &amp;lt;project&amp;gt;. What are some ways I can put you to work helping there? Are there open tickets, testing gaps, architecture review, clean up, packaging, common themes in the forums, etc?&amp;quot;&lt;/p&gt;
+&lt;p&gt;The open source world is your oyster and your agent is your ambassador.&lt;/p&gt;
+&lt;p&gt;Before submitting a pull request, I recommend asking or making a skill that checks:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Are we following the contributing guidelines? Always check that first. It may even say how many lines each PR should be.&lt;/li&gt;
+&lt;li&gt;Are AI submissions allowed at all? If so, say that you used AI. It builds trust, and many projects now ask for it.&lt;/li&gt;
+&lt;li&gt;Are we overstepping? For example, are we submitting a PR that needs decision making first?&lt;/li&gt;
+&lt;li&gt;Do we need a ticket before a PR? Some projects require it, or require some discussion first.&lt;/li&gt;
+&lt;li&gt;How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidence or wording leads to more acceptance. Or maybe they even favor terse contributions.&lt;/li&gt;
+&lt;li&gt;Is someone already working on this? Look for open PRs or forks that tackle the same ticket, and assess those first.&lt;/li&gt;
+&lt;li&gt;Should we do an additional pass on code review?&lt;/li&gt;
+&lt;li&gt;Does the PR need to be set up with itemized commits? Sometimes they want the commits squashed before submitting for example.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;When only filing an issue, follow up if you can. Though it&#39;s not always necessary. For example, after I filed that GNOME issue years ago, someone may submit a fix and ask for my feedback months later. If I&#39;m not using GNOME any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but that&#39;s not for everyone.&lt;/p&gt;
+&lt;p&gt;However, when making a PR, please see it through to merge. You are assuming a higher level of responsibility - where your code will live on. So if there is feedback, spin up that branch again and address the fixes that are needed. That&#39;s good will, and will boost your credibility with the community.&lt;/p&gt;
+&lt;p&gt;I&#39;ve been on the receiving end of this too. Recently someone filed a &lt;a href=&quot;https://github.com/jonocodes/savr/security/advisories/GHSA-cwwx-38cm-37px&quot;&gt;high severity security advisory&lt;/a&gt; on a not-well-known app of mine. For which I am grateful. But how on earth did he even find my project? There are probably white hats scanning across GitHub for specific security vulnerabilities. Thanks for making the internet a safer place.&lt;/p&gt;
+&lt;p&gt;On an internet increasingly filling with slop, misinformation, and stupid videos, let&#39;s use AI for good, &lt;a href=&quot;https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/&quot;&gt;while we still can&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Viva open source!&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Nancy&#39;s Thanks-Living</title>
     <link href="https://www.dgt.is/blog/2026-11-26-nancys-thanksliving/" />
@@ -938,44 +1006,6 @@ Single-agent systems are easier to understand. Multi-agent systems are more powe
 &lt;h2 id=&quot;this-is-not-complicated-enough-where-can-i-find-more-details&quot;&gt;This is not complicated enough. Where can I find more details?&lt;/h2&gt;
 &lt;p&gt;The rules and rates change year to year, but there are online communities that take it upon their selves to collect and advice. Here is my favorite:&lt;br&gt;
 &lt;a href=&quot;https://www.reddit.com/r/churning/comments/1d9wey2/southwest_companion_pass_megathread/&quot;&gt;https://www.reddit.com/r/churning/comments/1d9wey2/southwest_companion_pass_megathread/&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Using proprietary golinks in Firefox</title>
-    <link href="https://www.dgt.is/blog/2025-06-04-proprietary-golinks-firefox/" />
-    <updated>2025-06-04T00:00:00Z</updated>
-    <id>https://www.dgt.is/blog/2025-06-04-proprietary-golinks-firefox/</id>
-    <content type="html">&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://www.dgt.is/blog/2025-06-04-proprietary-golinks-firefox/BETH4DDJ_2-1200.avif 1200w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://www.dgt.is/blog/2025-06-04-proprietary-golinks-firefox/BETH4DDJ_2-1200.webp 1200w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://www.dgt.is/blog/2025-06-04-proprietary-golinks-firefox/BETH4DDJ_2-1200.jpeg&quot; alt=&quot;glinks&quot; width=&quot;1200&quot; height=&quot;630&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
-&lt;p&gt;When I start a new job I often spend the first day bookmarking all the important sites we use (email, ticketing, reporting, documentation, hosting, etc).&lt;/p&gt;
-&lt;p&gt;At my new place of employment, they rely on &lt;a href=&quot;https://meta.wikimedia.org/wiki/Go_links&quot;&gt;go links&lt;/a&gt;. Not my favorite tech, but it is an interesting alternate soultion to my bookmarking workflow. Go links have been around for decades and there are a ton of implementations, including &lt;a href=&quot;https://tailscale.com/blog/golink&quot;&gt;my favorite one from Tailscale&lt;/a&gt; for in-network use.&lt;/p&gt;
-&lt;p&gt;At work, we rely on go links quite a bit. They are mentioned verbally in meetings and are linked to in many documents. Unfortulately, the service they use, &lt;a href=&quot;https://getglinks.com/&quot;&gt;glinks&lt;/a&gt;, is not very functional if you are not using their &lt;a href=&quot;https://chromewebstore.google.com/detail/glinks-go-links/gciegpagokgfonmlmdecellbnhgebdlf&quot;&gt;Chrome extension&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;As a longtime Firefox user and lover of freedom I generally avoid Chrome (someday I should write a post about this since there aren&#39;t enough already 😁). I am often able to work around proprietary Chrome solutions by creating bookmarklets. So I created a hacked solution using &lt;a href=&quot;https://kb.mozillazine.org/Using_keyword_searches&quot;&gt;Bookmark Keywords&lt;/a&gt;, but it required some manual intervention to work for each link.&lt;/p&gt;
-&lt;p&gt;Then I started creating a very basic extension that would do this for me. But I figured out an easier way. It gives the same experience as it does for Chrome users, and it is a general purpose solution that can be used for other similar services (and browsers perhaps).&lt;/p&gt;
-&lt;p&gt;Here are the exact instructions:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;Log into &lt;a href=&quot;http://getglinks.com&quot;&gt;getglinks.com&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;In Firefox go to about:config and add the following new value:&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;blockquote&gt;
-&lt;p&gt;browser.fixup.domainwhitelist.go = true&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ol start=&quot;3&quot;&gt;
-&lt;li&gt;
-&lt;p&gt;Install the Redirector extension&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;In the extension settings create the following rule:&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code&gt;   Redirect: http*://go/*
-   To: http://getglinks.com/r/$2
-   Example: http://go/something
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Now you should be able to type in go links (ie - go/data and go/dashboard) and click them in documents. Go for it.&lt;/p&gt;
 </content>
   </entry>
 </feed>

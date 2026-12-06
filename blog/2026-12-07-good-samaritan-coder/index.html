@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Confessions of a Good Samaritan Coder</title>
+		<meta name="description" content="thoughts, talks, docs and unpopular opinions">
+		<link rel="alternate" href="feed/feed.xml" type="application/atom+xml" title="Jono&#39;s Corner">
+		
+		<style>/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}
+/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--background-color: #fff;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #082840;
+	--text-color-link-active: #5f2b48;
+	--text-color-link-visited: #17050F;
+
+	--syntax-tab-size: 2;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-gray-20: #e0e0e0;
+		--color-gray-50: #C0C0C0;
+		--color-gray-90: #dad8d8;
+
+		/* --text-color is assigned to --color-gray-_ above */
+		/* --text-color-link: #5d99ca;
+		--text-color-link-active: #6969f7; 
+		--text-color-link-visited: #a6a6f8; */
+
+		--text-color-link: #bebebe;
+		--text-color-link-active: #bebebe;
+		--text-color-link-visited: #bebebe;
+
+		/* --background-color: #15202b; */
+		--background-color: #1a1a1a;
+	}
+}
+
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+html {
+	overflow-y: scroll;
+}
+body {
+	/* max-width: 40em; */
+
+	max-width: 50em;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img {
+  max-width: 100%;
+}
+img[width][height] {
+  height: auto;
+}
+img[src$=".svg"] {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+p {
+	line-height: 1.5;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem;
+}
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 1px dashed var(--color-gray-20);
+}
+header:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	margin: 1em 0;
+	width: 100%;
+}
+table td,
+table th {
+	padding-right: 1em;
+}
+
+.home-grid hr {
+	margin: -10px 20px -8px 0;
+}
+.home-grid table {
+	/* padding: 20px; */
+}
+.home-grid td {
+	/* border: 1px solid red; */
+	width: 50%;
+	vertical-align: top;
+	padding: 20px 0 5px 0;
+}
+
+.home-grid p {
+	line-height: 2;
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375; /* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em .5em;
+	flex-wrap: wrap;
+	align-items: center;
+	padding: 1em;
+}
+.home-link {
+	font-size: 1em; /* 16px /16 */
+	font-weight: 700;
+	margin-right: 2em;
+}
+.home-link:link:not(:hover) {
+	text-decoration: none;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.nav-item {
+	display: inline-block;
+	margin-right: 1em;
+}
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+.nav a[href][aria-current="page"] {
+	text-decoration: underline;
+}
+
+/* Posts list */
+.postlist {
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em; /* 13px /16 */
+	color: var(--color-gray-90);
+}
+.postlist-date {
+	word-spacing: -0.5px;
+}
+.postlist-link {
+	font-size: 1.1875em; /* 19px /16 */
+	/* font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px; */
+	text-decoration: none;
+}
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+
+.youtube-video {
+	position: relative;
+	padding-bottom: 56.25%; /* 16:9 aspect ratio */
+	height: 0;
+	overflow: hidden;
+	max-width: 100%;
+  }
+  
+  .youtube-video iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+  }
+  
+
+/* Tags */
+.post-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: italic;
+}
+.postlist-item > .post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.post-metadata time {
+	margin-right: 1em;
+}</style>
+
+		<script async="" data-id="101475026" src="//static.getclicky.com/js"></script>
+
+	</head>
+	<body>
+		<a href="#skip" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<a href="/" class="home-link">Jono&#39;s Corner</a>
+			<nav>
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+				<ul class="nav">
+					<li class="nav-item"><a href="/">Home</a></li>
+					<li class="nav-item"><a href="/blog/">Posts</a></li>
+					<li class="nav-item"><a href="/about/">About</a></li>
+					<li class="nav-item"><a href="/feed/feed.xml">Feed</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="skip">
+			
+<h1 id="confessions-of-a-good-samaritan-coder">Confessions of a Good Samaritan Coder</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2026-12-07">07 December 2026</time></li>
+	<li><a href="/tags/tech/" class="post-tag">tech</a>, </li>
+	<li><a href="/tags/ai/" class="post-tag">ai</a>, </li>
+	<li><a href="/tags/open-source/" class="post-tag">open source</a>, </li>
+	<li><a href="/tags/community/" class="post-tag">community</a></li>
+</ul>
+
+<p>
+	<heading-anchors>
+		<p>Many years back I was working on a small backend team and we got a new hire who came from a career of solo web work. He was quite a good Rails coder and I liked his work, but testing was sort of a new concept for him. After all, he was pumping out small sites for clients. Why would they need testing? They wanted a web page quickly stood up. Fair.</p>
+<p>On some of his early work on the team, our QA guy found a few issues on Mr. Freelance's new feature. And boy, did that not go over well. It was taken very personally. I tried to explain to him that QA's job is catching the bugs before they get to the users. They're on our side - not against us.</p>
+<p>I call this post a &quot;confession&quot; because:</p>
+<p>A. In my experience there has historically been a lot of animosity towards QA personnel.</p>
+<p>B. In the last few years, open source projects have been trying to figure out how to deal with being flooded with issues and pull requests due to people employing AI.</p>
+<p>So here's my confession: I'm one of those people. I use AI to file issues and send pull requests to projects I don't maintain, often in codebases I know little about. I think, done right, that's a good thing.</p>
+<p>This influx of contributions is a real bottleneck on already overloaded volunteers. There are projects that have gone so far as to turn off submissions entirely. Some of these submissions are indeed slop, pointless noise, or even malicious. But a lot are not. My intent with this write up is to show the perspective of an eager coder who wants to help and sees this as a new opportunity for the community as a whole. Done right, an AI-assisted bug report should land the way good QA does - from someone on your side.</p>
+<h1 id="on-qa-and-testing">On QA and testing</h1>
+<p>I've always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, <a href="https://github.com/jonocodes/mystique">write libraries</a>, and take a stab at writing a <a href="2015-05-01-testing-made-awesome-with-docker">book on the topic</a>. And man, have I written a lot of mock data generation systems over the years.</p>
+<p>I have not been on a team with any QA in over a decade. That role has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.</p>
+<p>Some think greenfield apps can get by with less testing. The thought being that the newer LLMs make so few mistakes that the code takes care of itself, and tests just become brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.</p>
+<p>Others argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with <a href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching">PHP (RCE and PHP2Shell)</a>, <a href="https://success.trendmicro.com/en-US/solution/KA-0024830">Node.js</a>, <a href="https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching">Java</a>, <a href="https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs">Linux</a>, and <a href="https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/">Certificate Authorities</a>. Heck. The whole <a href="https://x.com/eastdakota/status/2128333858798186982?s=20">internet is on fire</a>. Who knows what's next?</p>
+<center>
+<picture><source type="image/avif" srcset="/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.avif 1098w"><source type="image/webp" srcset="/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.webp 1098w"><img loading="lazy" decoding="async" src="/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.png" alt="Cloudflare encryption freak out" width="1098" height="995"></picture>
+</center>
+<p>I think we all could use a little more testing.</p>
+<p>Remember those eager tests LLMs were pumping out a couple years ago that were great for coverage, but nothing else? They often came down to 'a-b = a-b'. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now it's super effective.</p>
+<p>This carries over to contributing, too. The best thing you can hand a maintainer is a failing test that reproduces the bug. It proves the problem is real, shows exactly what your fix does, and is the clearest signal that your PR isn't slop. If the setup is not there, I sometimes <a href="https://github.com/jonocodes/flox-conda-test">spin up a new repo</a> just to make a case in the ticket.</p>
+<h1 id="joining-the-discussion">Joining the discussion</h1>
+<p>I've been using Linux since the 90s, and always wanted to give back. Back then I was a hobby coder, but certainly not a kernel developer. I open sourced some of my small web projects here and there but was reluctant to stick my fingers in others' work. Then Firefox came along. Another poster child of open source success which I was certainly in love with - but I didn't want to mess anything up in that code of worms.</p>
+<p>There were still plenty of other projects out there if you could find where they lived. I slowly joined mailing lists and got access to repos with permission. There, we could discuss new ideas, documentation, and give feedback.</p>
+<p>Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.</p>
+<p>Oh, the unsung heroes. Packaging these one-off dorm room projects into the FreeBSD packages repository. I liked stumbling upon things like this one for <a href="https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza">using your CRT monitor to transmit audio over AM signal</a>.</p>
+<p>Was anyone using these apps though? I wanted to try them all. When GitHub came along, the barrier to entry dropped dramatically. Now I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn't work they would just move on and never tell the developer anything.</p>
+<p>If I downloaded a new audio player for example, and pressing a button crashed it, I would immediately file a bug report before uninstalling. Free QA FTW! Wouldn't you want to know if everyone is skipping on your app due to simple, preventable errors? Yes. Yes, I would.</p>
+<p>I have done this for so long that I regularly get messages on tickets years later - that I have no recollection of filing. To me, these are like little presents in my inbox. Recently I got an update on one that I filed long ago concerning a <a href="https://github.com/NixOS/nixpkgs/issues/12757">GNOME issue in NixOS</a>. There had been a trickle of discussion here and there, but after 10+ years it was finally resolved.</p>
+<h1 id="giving-back-with-code">Giving back with code</h1>
+<p>Now we get to today where I can do so much more than filing an issue. With LLM support now, bug reports can be super detailed and actionable. They can point to the release that introduced the bug or even the line of code that caused it. If appropriate, I can submit a PR as well. Today's LLMs are great at forking, spinning up test repos, finding contribution guidelines, cross testing, following up on discussions, etc.</p>
+<p>Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix.</p>
+<p>Meanwhile, I forked the session and had it see if this was a bug in pg8000 itself, and if so, to file a bug report upstream. Three minutes later, it had found the exact issue and how to fix it. Also, easy. I filed an issue along with a <a href="https://codeberg.org/tlocke/pg8000/pulls/179">pull request</a>. For the people!</p>
+<p>pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Looking into it, I saw it is one of those situations where a solo developer supports millions of downloads.</p>
+<p>No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I <a href="https://jonocodes.github.io/activity/">created a dashboard</a> for myself since I was losing track.</p>
+<p><picture><source type="image/avif" srcset="/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.avif 1448w"><source type="image/webp" srcset="/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.webp 1448w"><img loading="lazy" decoding="async" src="/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.png" alt="contributions dashboard" width="1448" height="1408"></picture></p>
+<h1 id="agent-ambassadors">Agent ambassadors</h1>
+<p>In a different area, I have recently been quite active in the <a href="https://remotestorage.io/">remoteStorage community</a>. I'm very late to the game, and it seems like the community all but came and went 10 years ago. Regardless, I'm getting in there and have spun up <a href="https://github.com/jonocodes/rclone-remotestorage">a bunch</a> of <a href="https://github.com/apache/opendal/discussions/8443">my own ideas</a>, <a href="https://github.com/jonocodes/nextcloud-remotestorage">multiple</a> <a href="https://github.com/jonocodes/RSilo">services</a>, and <a href="https://savr.link/">apps</a> <a href="https://github.com/jonocodes/LinkHop">that use it</a>.</p>
+<p>In the process, it has also led me to <a href="https://github.com/remotestorage/armadietto/pull/183">fix</a> and <a href="https://github.com/remotestorage/remotestorage.js/pull/1389">improve the existing libraries</a>. Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed <a href="https://github.com/remotestorage/spec/pull/203">updates to the protocol itself</a>.</p>
+<p>This fits with the story of how most people gradually get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I'm thinking back 10 years to my time working on <a href="https://www.openfaas.com/">OpenFaaS</a> and even farther back to when I was working on <a href="https://gitlab.gnome.org/World/gedit/gedit">gedit</a>. There were great stewards of open source who assumed the role of bringing in and educating new contributors. An often thankless but necessary job in free software communities.</p>
+<p>This time, my ambassador was an agent. It read the specs, walked me through unfamiliar codebases, and pointed out where I could be useful. That used to take a patient human with spare time. Now anyone can have one on call.</p>
+<h1 id="what-you-can-do">What you can do</h1>
+<p>With the access to intelligence we have, you don't need a deep understanding of every arbitrary tech stack your favorite project happens to use. You are not limited to only helping with docs and translation.</p>
+<p>Of course there are many other ways to contribute to these projects besides waiting to experience bugs. Someone eager enough could prompt their agent like so:</p>
+<p>&quot;Look at the list of apps I use regularly on my system. Do a survey of which ones are open source, widely used (stars or downloads), but have little activity in their public repository. Make a list of those projects and find some tickets that seem like they are small and self contained which we can complete and submit.&quot;</p>
+<p>or</p>
+<p>&quot;I love &lt;project&gt;. What are some ways I can put you to work helping there? Are there open tickets, testing gaps, architecture review, clean up, packaging, common themes in the forums, etc?&quot;</p>
+<p>The open source world is your oyster and your agent is your ambassador.</p>
+<p>Before submitting a pull request, I recommend asking or making a skill that checks:</p>
+<ul>
+<li>Are we following the contributing guidelines? Always check that first. It may even say how many lines each PR should be.</li>
+<li>Are AI submissions allowed at all? If so, say that you used AI. It builds trust, and many projects now ask for it.</li>
+<li>Are we overstepping? For example, are we submitting a PR that needs decision making first?</li>
+<li>Do we need a ticket before a PR? Some projects require it, or require some discussion first.</li>
+<li>How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidence or wording leads to more acceptance. Or maybe they even favor terse contributions.</li>
+<li>Is someone already working on this? Look for open PRs or forks that tackle the same ticket, and assess those first.</li>
+<li>Should we do an additional pass on code review?</li>
+<li>Does the PR need to be set up with itemized commits? Sometimes they want the commits squashed before submitting for example.</li>
+</ul>
+<p>When only filing an issue, follow up if you can. Though it's not always necessary. For example, after I filed that GNOME issue years ago, someone may submit a fix and ask for my feedback months later. If I'm not using GNOME any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but that's not for everyone.</p>
+<p>However, when making a PR, please see it through to merge. You are assuming a higher level of responsibility - where your code will live on. So if there is feedback, spin up that branch again and address the fixes that are needed. That's good will, and will boost your credibility with the community.</p>
+<p>I've been on the receiving end of this too. Recently someone filed a <a href="https://github.com/jonocodes/savr/security/advisories/GHSA-cwwx-38cm-37px">high severity security advisory</a> on a not-well-known app of mine. For which I am grateful. But how on earth did he even find my project? There are probably white hats scanning across GitHub for specific security vulnerabilities. Thanks for making the internet a safer place.</p>
+<p>On an internet increasingly filling with slop, misinformation, and stupid videos, let's use AI for good, <a href="https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/">while we still can</a>.</p>
+<p>Viva open source!</p>
+
+	</heading-anchors>
+</p>
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/2026-11-26-nancys-thanksliving/">Nancy&#39;s Thanks-Living</a></li>
+</ul>
+
+		</main>
+
+		<footer>
+			<p><em>Built with <a href="https://www.11ty.dev/">eleventy</a></em></p>
+		</footer>
+
+		<!-- This page `/blog/2026-12-07-good-samaritan-coder/` was built on 2026-12-06T01:07:36.510Z -->
+		<script type="module" src="/dist/qUi4CpUNIF.js"></script>
+	</body>
+</html>
