@@ -23,17 +23,18 @@ This influx of contributions is a real bottleneck on already overloaded voluntee
 
 # On QA and testing
 
-I've always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, [write libraries](https://github.com/jonocodes/mystique), and take a stab at writing a book on the topic. And man, have I written a lot of mock data generation systems over the years.
+I've always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, [write libraries](https://github.com/jonocodes/mystique), and take a stab at writing a [book on the topic](2015-05-01-testing-made-awesome-with-docker). And man, have I written a lot of mock data generation systems over the years.
 
 I have not been on a team with any QA in over a decade. That role has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.
 
 Some think greenfield apps can get by with less testing. The thought being that the newer LLMs make so few mistakes that the code takes care of itself, and tests just become brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.
 
-Some argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with [PHP (RCE and PHP2Shell)](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching), [Node.js](https://success.trendmicro.com/en-US/solution/KA-0024830), [Java](https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching), [Linux](https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs), and [Certificate Authorities](https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/). Heck. The whole [internet is on fire](https://x.com/eastdakota/status/2128333858798186982?s=20). Who knows what's next?
+Others argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with [PHP (RCE and PHP2Shell)](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching), [Node.js](https://success.trendmicro.com/en-US/solution/KA-0024830), [Java](https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching), [Linux](https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs), and [Certificate Authorities](https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/). Heck. The whole [internet is on fire](https://x.com/eastdakota/status/2128333858798186982?s=20). Who knows what's next?
 
 <center>
 <img src="assets/cloudflare-rsa.png" alt="Cloudflare encryption freak out">
 </center>
+
 
 I think we all could use a little more testing.
 
@@ -43,19 +44,19 @@ This carries over to contributing, too. The best thing you can hand a maintainer
 
 # Joining the discussion
 
-I've been using Linux since the 90s, and always wanted to give back. Even then I was a hobby coder, but certainly not a kernel developer. I open sourced some of my small web projects here and there but was reluctant to stick my fingers in others' work. Then Firefox came along. Another poster child of open source success which I was certainly in love with - but I didn't want to mess anything up in that code of worms.
+I've been using Linux since the 90s, and always wanted to give back. Back then I was a hobby coder, but certainly not a kernel developer. I open sourced some of my small web projects here and there but was reluctant to stick my fingers in others' work. Then Firefox came along. Another poster child of open source success which I was certainly in love with - but I didn't want to mess anything up in that code of worms.
 
-There were still plenty of other projects out there if you could find them. I slowly joined mailing lists and got access to repos with permission. There, we could discuss new ideas, documentation, and give feedback.
+There were still plenty of other projects out there if you could find where they lived. I slowly joined mailing lists and got access to repos with permission. There, we could discuss new ideas, documentation, and give feedback.
 
 Linux distros always shipped with an overwhelming list of thousands of apps to install right out of the box. I loved trying these, combining them, breaking things, and getting ideas. I was a kid in the candy store of open source.
 
-Oh, the unsung heroes. Packaging these one-off dorm room projects into the FreeBSD packages repository. Things like [this one for using your CRT monitor to transmit audio over AM signal](https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza).
+Oh, the unsung heroes. Packaging these one-off dorm room projects into the FreeBSD packages repository. I liked stumbling upon things like this one for [using your CRT monitor to transmit audio over AM signal](https://cgit.freebsd.org/ports/tree/audio/tempest_for_eliza).
 
-Was anyone using these apps though? I wanted to try them all. When GitHub came along, the barrier to entry dropped dramatically. Now I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn't work they would just move on to another and never tell the developer anything.
+Was anyone using these apps though? I wanted to try them all. When GitHub came along, the barrier to entry dropped dramatically. Now I could easily file bugs, and join existing discussions on almost anything. This is where my good samaritan methodology began. Typically when people would try an app and it didn't work they would just move on and never tell the developer anything.
 
 If I downloaded a new audio player for example, and pressing a button crashed it, I would immediately file a bug report before uninstalling. Free QA FTW! Wouldn't you want to know if everyone is skipping on your app due to simple, preventable errors? Yes. Yes, I would.
 
-I have done this for so long that I regularly get messages on tickets years later - that I have no recollection of filing. To me, these are like little presents in my inbox. One that I filed long ago was about a [GNOME issue in NixOS](https://github.com/NixOS/nixpkgs/issues/12757). There was a trickle of discussion here and there, but recently after 10+ years it was finally resolved.
+I have done this for so long that I regularly get messages on tickets years later - that I have no recollection of filing. To me, these are like little presents in my inbox. Recently I got an update on one that I filed long ago concerning a [GNOME issue in NixOS](https://github.com/NixOS/nixpkgs/issues/12757). There had been a trickle of discussion here and there, but after 10+ years it was finally resolved.
 
 # Giving back with code
 
@@ -63,25 +64,27 @@ Now we get to today where I can do so much more than filing an issue. With LLM s
 
 Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix.
 
-Meanwhile, I forked the session and had it see if this is a bug in pg8000, and if it is, to file a bug report upstream. 3 minutes later, we know the exact issue and how to fix it. Also, easy. I filed an issue along with [a PR](https://codeberg.org/tlocke/pg8000/pulls/179). For the people!
+Meanwhile, I forked the session and had it see if this is a bug in pg8000 itself, and if it is, to file a bug report upstream. 3 minutes later, it discovered the exact issue and how to fix it. Also, easy. I filed an issue along with [pull request](https://codeberg.org/tlocke/pg8000/pulls/179). For the people!
 
-pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Now I see it is one of those situations where a solo developer supports millions of downloads. No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) since I was losing track.
+pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Looking into it, I saw it is one of those situations where a solo developer supports millions of downloads.
+
+ No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) for myself since I was losing track.
 
 ![contributions dashboard](assets/lot-going-on.png)
 
 # Agent ambassadors
 
-In a different area, I have recently been quite active in the [Remote Storage community](https://remotestorage.io/). I'm very late to the game, and it seems like the community all but came and went 10 years ago. Regardless, I'm getting in there and have spun up [a bunch](https://github.com/jonocodes/rclone-remotestorage) of [my own ideas](https://github.com/apache/opendal/discussions/8443), [multiple](https://github.com/jonocodes/nextcloud-remotestorage) [services](https://github.com/jonocodes/RSilo), and [apps](https://savr.link/) [that use it](https://github.com/jonocodes/LinkHop).
+In a different area, I have recently been quite active in the [remoteStorage community](https://remotestorage.io/). I'm very late to the game, and it seems like the community all but came and went 10 years ago. Regardless, I'm getting in there and have spun up [a bunch](https://github.com/jonocodes/rclone-remotestorage) of [my own ideas](https://github.com/apache/opendal/discussions/8443), [multiple](https://github.com/jonocodes/nextcloud-remotestorage) [services](https://github.com/jonocodes/RSilo), and [apps](https://savr.link/) [that use it](https://github.com/jonocodes/LinkHop).
 
 In the process, it has also led me to [fix](https://github.com/remotestorage/armadietto/pull/183) and [improve the existing libraries](https://github.com/remotestorage/remotestorage.js/pull/1389). Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed [updates to the protocol itself](https://github.com/remotestorage/spec/pull/203).
 
-This fits with the story of how most people get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I'm thinking back 10 years to my time working on [OpenFaaS](https://www.openfaas.com/) and even farther back to when I was working on [gedit](https://gitlab.gnome.org/World/gedit/gedit). There were great stewards of open source who assumed the role of bringing in and educating new contributors. An often thankless but necessary job in free software communities.
+This fits with the story of how most people gradually get involved in projects they love, but the way I got here was different. This job of bringing in developers used to be the job of project ambassadors. I'm thinking back 10 years to my time working on [OpenFaaS](https://www.openfaas.com/) and even farther back to when I was working on [gedit](https://gitlab.gnome.org/World/gedit/gedit). There were great stewards of open source who assumed the role of bringing in and educating new contributors. An often thankless but necessary job in free software communities.
 
 This time, my ambassador was an agent. It read the specs, walked me through unfamiliar codebases, and pointed out where I could be useful. That used to take a patient human with spare time. Now anyone can have one on call.
 
 # What you can do
 
-I think this new world of contribution is interesting. With the access to intelligence we have, we don't need a deep understanding of every arbitrary tech stack your favorite project happens to use. You are not limited to only helping with docs and translation.
+With the access to intelligence we have, you don't need a deep understanding of every arbitrary tech stack your favorite project happens to use. You are not limited to only helping with docs and translation.
 
 Of course there are many other ways to contribute to these projects besides waiting to experience bugs. Someone eager enough could prompt their agent like so:
 
@@ -91,18 +94,19 @@ or
 
 "I love \<project\>. What are some ways I can put you to work helping there? Are there open tickets, testing gaps, architecture review, clean up, packaging, common themes in the forums, etc?"
 
-The open source world is your oyster.
+The open source world is your oyster and your agent is your ambassador.
 
 Before submitting a pull request, I recommend asking or making a skill that checks:
 * Are we following the contributing guidelines? Always check that first. It may even say how many lines each PR should be.
 * Are AI submissions allowed at all? If so, say that you used AI. It builds trust, and many projects now ask for it.
-* Are we overstepping? For example, are you submitting a PR that needs decision making first?
+* Are we overstepping? For example, are we submitting a PR that needs decision making first?
 * Do we need a ticket before a PR? Some projects require it, or require some discussion first.
 * How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidence or wording leads to more acceptance. Or maybe they even favor terse contributions.
+* Does your solution to the ticket match existing dangling ones, or are there existing forks that should be assessed first.
 * Should we do an additional pass on code review?
 * Does the PR need to be set up with itemized commits? Sometimes they want the commits squashed before submitting for example.
 
-When only filing an issue out of the blue, follow up if you can, but it's not always necessary. For example, after I filed that GNOME issue years ago, someone may submit a fix and ask for my feedback months later. If I'm not using GNOME any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but that's not for everyone.
+When only filing an issue, follow up if you can. Though it's not always necessary. For example, after I filed that GNOME issue years ago, someone may submit a fix and ask for my feedback months later. If I'm not using GNOME any more, I may not be that useful. The good samaritan would go spin up a VM and give it a go, but that's not for everyone.
 
 However, when making a PR, please see it through to merge. You are assuming a higher level of responsibility - where your code will live on. So if there is feedback, spin up that branch again and address the fixes that are needed. That's good will, and will boost your credibility with the community.
 
@@ -111,5 +115,3 @@ I've been on the receiving end of this too. Recently someone filed a [high sever
 On an internet increasingly filling with slop, misinformation, and stupid videos, let's use AI for good, [while we still can](https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/).
 
 Viva open source!
-
-
