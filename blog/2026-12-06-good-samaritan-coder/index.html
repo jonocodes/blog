@@ -519,7 +519,7 @@ header {
 <h1 id="confessions-of-a-good-samaritan-coder">Confessions of a Good Samaritan Coder</h1>
 
 <ul class="post-metadata">
-	<li><time datetime="2026-12-07">07 December 2026</time></li>
+	<li><time datetime="2026-12-06">06 December 2026</time></li>
 	<li><a href="/tags/tech/" class="post-tag">tech</a>, </li>
 	<li><a href="/tags/ai/" class="post-tag">ai</a>, </li>
 	<li><a href="/tags/open-source/" class="post-tag">open source</a>, </li>
@@ -541,7 +541,7 @@ header {
 <p>Some think greenfield apps can get by with less testing. The thought being that the newer LLMs make so few mistakes that the code takes care of itself, and tests just become brittle, slow, and performative. I am not in this camp, but I do think there are subtleties to be learned here.</p>
 <p>Others argue that testing is more important than ever, as we build faster, more complex, harder to understand systems. See the explosion of CVEs raised in the last month alone with <a href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching">PHP (RCE and PHP2Shell)</a>, <a href="https://success.trendmicro.com/en-US/solution/KA-0024830">Node.js</a>, <a href="https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching">Java</a>, <a href="https://www.phoronix.com/news/OpenAI-948-Linux-LPE-Bugs">Linux</a>, and <a href="https://unit42.paloaltonetworks.com/emudhra-certificate-compromise/">Certificate Authorities</a>. Heck. The whole <a href="https://x.com/eastdakota/status/2128333858798186982?s=20">internet is on fire</a>. Who knows what's next?</p>
 <center>
-<picture><source type="image/avif" srcset="/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.avif 1098w"><source type="image/webp" srcset="/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.webp 1098w"><img loading="lazy" decoding="async" src="/blog/2026-12-07-good-samaritan-coder/RsV-Yxw7Vw-1098.png" alt="Cloudflare encryption freak out" width="1098" height="995"></picture>
+<picture><source type="image/avif" srcset="/blog/2026-12-06-good-samaritan-coder/RsV-Yxw7Vw-1098.avif 1098w"><source type="image/webp" srcset="/blog/2026-12-06-good-samaritan-coder/RsV-Yxw7Vw-1098.webp 1098w"><img loading="lazy" decoding="async" src="/blog/2026-12-06-good-samaritan-coder/RsV-Yxw7Vw-1098.png" alt="Cloudflare encryption freak out" width="1098" height="995"></picture>
 </center>
 <p>I think we all could use a little more testing.</p>
 <p>Remember those eager tests LLMs were pumping out a couple years ago that were great for coverage, but nothing else? They often came down to 'a-b = a-b'. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now it's super effective.</p>
@@ -560,7 +560,7 @@ header {
 <p>Meanwhile, I forked the session and had it see if this was a bug in pg8000 itself, and if so, to file a bug report upstream. Three minutes later, it had found the exact issue and how to fix it. Also, easy. I filed an issue along with a <a href="https://codeberg.org/tlocke/pg8000/pulls/179">pull request</a>. For the people!</p>
 <p>pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Looking into it, I saw it is one of those situations where a solo developer supports millions of downloads.</p>
 <p>No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I <a href="https://jonocodes.github.io/activity/">created a dashboard</a> for myself since I was losing track.</p>
-<p><picture><source type="image/avif" srcset="/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.avif 1448w"><source type="image/webp" srcset="/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.webp 1448w"><img loading="lazy" decoding="async" src="/blog/2026-12-07-good-samaritan-coder/5ulZw1pZOG-1448.png" alt="contributions dashboard" width="1448" height="1408"></picture></p>
+<p><picture><source type="image/avif" srcset="/blog/2026-12-06-good-samaritan-coder/5ulZw1pZOG-1448.avif 1448w"><source type="image/webp" srcset="/blog/2026-12-06-good-samaritan-coder/5ulZw1pZOG-1448.webp 1448w"><img loading="lazy" decoding="async" src="/blog/2026-12-06-good-samaritan-coder/5ulZw1pZOG-1448.png" alt="contributions dashboard" width="1448" height="1408"></picture></p>
 <h1 id="agent-ambassadors">Agent ambassadors</h1>
 <p>In a different area, I have recently been quite active in the <a href="https://remotestorage.io/">remoteStorage community</a>. I'm very late to the game, and it seems like the community all but came and went 10 years ago. Regardless, I'm getting in there and have spun up <a href="https://github.com/jonocodes/rclone-remotestorage">a bunch</a> of <a href="https://github.com/apache/opendal/discussions/8443">my own ideas</a>, <a href="https://github.com/jonocodes/nextcloud-remotestorage">multiple</a> <a href="https://github.com/jonocodes/RSilo">services</a>, and <a href="https://savr.link/">apps</a> <a href="https://github.com/jonocodes/LinkHop">that use it</a>.</p>
 <p>In the process, it has also led me to <a href="https://github.com/remotestorage/armadietto/pull/183">fix</a> and <a href="https://github.com/remotestorage/remotestorage.js/pull/1389">improve the existing libraries</a>. Maybe because Claude is such a sycophantic enabler, I have gone further, and even pushed <a href="https://github.com/remotestorage/spec/pull/203">updates to the protocol itself</a>.</p>
@@ -601,7 +601,7 @@ header {
 			<p><em>Built with <a href="https://www.11ty.dev/">eleventy</a></em></p>
 		</footer>
 
-		<!-- This page `/blog/2026-12-07-good-samaritan-coder/` was built on 2026-12-06T01:07:36.510Z -->
+		<!-- This page `/blog/2026-12-06-good-samaritan-coder/` was built on 2026-12-06T06:50:26.214Z -->
 		<script type="module" src="/dist/qUi4CpUNIF.js"></script>
 	</body>
 </html>

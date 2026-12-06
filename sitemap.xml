@@ -137,6 +137,11 @@
 	</url>
 	
 	<url>
+		<loc>https://www.dgt.is/blog/2026-12-06-good-samaritan-coder/</loc>
+		<lastmod>2026-12-06</lastmod>
+	</url>
+	
+	<url>
 		<loc>https://www.dgt.is/about/</loc>
 		<lastmod>2026-12-06</lastmod>
 	</url>
@@ -174,10 +179,5 @@
 	<url>
 		<loc>https://www.dgt.is/feed/feed.xml</loc>
 		<lastmod>2026-12-06</lastmod>
-	</url>
-	
-	<url>
-		<loc>https://www.dgt.is/blog/2026-12-07-good-samaritan-coder/</loc>
-		<lastmod>2026-12-07</lastmod>
 	</url>
 </urlset>
