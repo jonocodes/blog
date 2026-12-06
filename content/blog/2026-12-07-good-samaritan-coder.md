@@ -35,7 +35,6 @@ Others argue that testing is more important than ever, as we build faster, more 
 <img src="assets/cloudflare-rsa.png" alt="Cloudflare encryption freak out">
 </center>
 
-
 I think we all could use a little more testing.
 
 Remember those eager tests LLMs were pumping out a couple years ago that were great for coverage, but nothing else? They often came down to 'a-b = a-b'. Talk about a waste of electrons. Test generation has become much more intelligent since, and when directed, can work very well in your favor. For example I find having my agents rely on TDD has been quite fruitful. I can see this changing in the near future, but for now it's super effective.
@@ -64,11 +63,11 @@ Now we get to today where I can do so much more than filing an issue. With LLM s
 
 Last week, at work, a docker container broke due to a python package upgrade. Claude narrowed it down to a new pg8000 release, which caused a conflict. Our package pinning was not working. Fine - easy fix.
 
-Meanwhile, I forked the session and had it see if this is a bug in pg8000 itself, and if it is, to file a bug report upstream. 3 minutes later, it discovered the exact issue and how to fix it. Also, easy. I filed an issue along with [pull request](https://codeberg.org/tlocke/pg8000/pulls/179). For the people!
+Meanwhile, I forked the session and had it see if this was a bug in pg8000 itself, and if so, to file a bug report upstream. Three minutes later, it had found the exact issue and how to fix it. Also, easy. I filed an issue along with a [pull request](https://codeberg.org/tlocke/pg8000/pulls/179). For the people!
 
 pg8000 is a python lib for accessing PostgreSQL. Beyond that, I know very little. Looking into it, I saw it is one of those situations where a solo developer supports millions of downloads.
 
- No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) for myself since I was losing track.
+No one is obligated to accept my PRs. This is just free, drive-by cleanup. So far, everyone has been grateful for the support. In the past few weeks alone, I have contributed to so many projects, that I [created a dashboard](https://jonocodes.github.io/activity/) for myself since I was losing track.
 
 ![contributions dashboard](assets/lot-going-on.png)
 
@@ -102,7 +101,7 @@ Before submitting a pull request, I recommend asking or making a skill that chec
 * Are we overstepping? For example, are we submitting a PR that needs decision making first?
 * Do we need a ticket before a PR? Some projects require it, or require some discussion first.
 * How does our PR look compared to other ones in the repo? Your agent can spot trends. For example, maybe showing specific evidence or wording leads to more acceptance. Or maybe they even favor terse contributions.
-* Does your solution to the ticket match existing dangling ones, or are there existing forks that should be assessed first.
+* Is someone already working on this? Look for open PRs or forks that tackle the same ticket, and assess those first.
 * Should we do an additional pass on code review?
 * Does the PR need to be set up with itemized commits? Sometimes they want the commits squashed before submitting for example.
 
