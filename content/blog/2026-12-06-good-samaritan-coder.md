@@ -23,7 +23,7 @@ This influx of contributions is a real bottleneck on already overloaded voluntee
 
 # On QA and testing
 
-I've always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, [write libraries](https://github.com/jonocodes/mystique), and take a stab at writing a [book on the topic](2015-05-01-testing-made-awesome-with-docker). And man, have I written a lot of mock data generation systems over the years.
+I've always been a testing-obsessed coder. A well tested system gives me confidence in my ability to work on projects without breaking things. It's a mentality that has helped me drive teams, give talks, [write libraries](https://github.com/jonocodes/mystique), and take a stab at writing a [book on the topic](/blog/2015-05-01-testing-made-awesome-with-docker). And man, have I written a lot of mock data generation systems over the years.
 
 I have not been on a team with any QA in over a decade. That role has changed a lot. And even more so the world of automated testing is being challenged as the quality of LLM coding improves.
 
